@@ -1,0 +1,47 @@
+:root {
+  --bg: #0e0f13;
+  --panel: #171923;
+  --text: #f4f6fb;
+  --muted: #9aa3b2;
+  --accent: #ff5470;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+
+html, body, #root { height: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue',
+    Arial, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── View Transition: 300ms cubic-bezier(.2,.8,.2,1) 로 커버 모핑 ── */
+::view-transition-group(*) {
+  animation-duration: 300ms;
+  animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 300ms;
+  animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* 모션 최소화 선호 시 전환/애니메이션 억제 (모션 헤비 데모의 최소 배려) */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+/* cmdk 키보드 선택 하이라이트 */
+[cmdk-item][data-selected='true'] {
+  background: #232838;
+}
+[cmdk-item] { transition: background 0.12s; }
